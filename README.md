@@ -4,12 +4,9 @@
 
 **A LangGraph agent that finds out why a Kafka cluster is unhealthy, cites the runbook step behind its answer, and changes nothing until you approve it.**
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/chat-dark.png">
-  <img alt="The chat page shows that a topic has too few partitions, with the evidence, four runbook steps and a proposed fix that waits for Approve or Reject" src="docs/images/chat-light.png" width="760">
-</picture>
+<a href="docs/brag.mp4"><img alt="A 21 second film. Kafka falls behind, the agent is asked why, it shows its evidence and the runbook steps, waits for Approve, and then adds the partitions. It found 18 of 20 root causes." src="docs/images/brag.gif" width="800"></a>
 
-<sub>The chat page with example data.</sub>
+<sub>The real chat page with example data. [Watch it with sound](docs/brag.mp4).</sub>
 
 ## What it does
 
@@ -45,6 +42,13 @@ kafka-ops reset                      # undo it
 It needs about 2 GB of disk (1.4 GB of images) and 1 GB of memory. To remove everything, run `docker compose down -v --rmi all` and delete the folder.
 
 ## How it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/chat-dark.png">
+  <img alt="The chat page shows that a topic has too few partitions, with the evidence, four runbook steps and a proposed fix that waits for Approve or Reject" src="docs/images/chat-light.png" width="760">
+</picture>
+
+<sub>The chat page with example data.</sub>
 
 ```mermaid
 flowchart LR
