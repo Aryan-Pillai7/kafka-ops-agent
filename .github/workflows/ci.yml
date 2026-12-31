@@ -50,7 +50,7 @@ jobs:
       - run: kafka-ops --model offline eval --at-least 18
       - run: docker stats --no-stream && docker images
         if: always()
-      - run: docker compose ps -a && docker compose logs --tail 60
+      - run: docker compose ps -a && docker compose logs --tail 40 kafka-1 kafka-2 kafka-3 kafka-exporter db
         if: failure()
       - uses: actions/upload-artifact@v7
         if: always()

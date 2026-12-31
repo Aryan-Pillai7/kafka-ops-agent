@@ -49,7 +49,7 @@ def _fault(cause, topic, **options):
 FAULTS = [
     _fault("consumer_down", "orders", partitions=3, members=1, rate=60),
     _fault("slow_consumer", "invoices", partitions=3, members=3, rate=60, delay=100),
-    _fault("too_few_partitions", "payments", partitions=1, members=3, rate=60, delay=40),
+    _fault("too_few_partitions", "payments", partitions=1, members=3, rate=60, delay=20),
     _fault("hot_partition", "clicks", partitions=3, members=3, rate=60, delay=40),
     _fault("stuck_partition", "emails", partitions=3, members=3, rate=90, delay=2),
     _fault("broker_down", "sessions", broker=2),
@@ -200,11 +200,15 @@ class Lab:
         settings = {"retention.ms": "-1", "retention.bytes": "-1"}
         self._create(fault.topic, 1, assignment=[[broker]], settings=settings)
         where = f'{{mountpoint="/brokers/{broker}"}}'
-        size = self.cluster.query(f"node_filesystem_size_bytes{where}")[0][1]
-        free = self.cluster.query(f"node_filesystem_avail_bytes{where}")[0][1]
-        self._send(fault.topic, int(0.86 * size - (size - free)))
-        name = f"broker {broker}"
-        until("a full disk", lambda: self.cluster.disk().get(name, 0) >= config.DISK_LIMIT)
+        # More than once, because data of deleted topics may still count the first time
+        for _ in range(4):
+            size = self.cluster.query(f"node_filesystem_size_bytes{where}")[0][1]
+            free = self.cluster.query(f"node_filesystem_avail_bytes{where}")[0][1]
+            if (size - free) / size * 100 >= config.DISK_LIMIT:
+                return
+            self._send(fault.topic, int(0.86 * size - (size - free)))
+            time.sleep(12)  # Until the metrics show it
+        raise TimeoutError(f"The disk of broker {broker} did not fill")
 
     # Helpers
 
