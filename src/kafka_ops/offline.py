@@ -64,6 +64,8 @@ def _next(question, results):
         return found
 
     cause, target, summary, evidence, fix = found
+    if ("submit_diagnosis", cause) in results:
+        fix = None  # It was sent back, because the fix is not possible here
     steps = []
     if cause in SEARCHES:
         steps = results.get(("search_runbooks", SEARCHES[cause]))
