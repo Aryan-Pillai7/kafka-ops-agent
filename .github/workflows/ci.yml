@@ -10,6 +10,9 @@ on:
       gemini:
         description: How many faults Gemini should diagnose, up to 20. Needs the GEMINI_API_KEY secret
         default: "20"
+      model:
+        description: Name of the Gemini model
+        default: gemini-3.8-flash
 
 permissions:
   contents: read
@@ -84,6 +87,7 @@ jobs:
       - run: kafka-ops --model gemini eval --count "$COUNT"
         env:
           COUNT: ${{ inputs.gemini }}
+          GEMINI_MODEL: ${{ inputs.model }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - run: cat evals/results-*.json
         if: always()
