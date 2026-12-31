@@ -84,7 +84,7 @@ The API has no login. It only listens on your own computer, so do not expose it 
 
 | Model | Root cause | Right runbook page | Average time to a diagnosis |
 |---|---|---|---|
-| Offline rules | 20 of 20 | 20 of 20 | 0.06 s |
+| Offline rules | 20 of 20 | 20 of 20 | 0.05 s |
 | Gemini | not measured yet | | |
 
 **Read the first row with care.** The offline model is a fixed set of rules, written for these same faults. Its score shows that the cluster, metrics, tools, search and checks work together. It says nothing about how well an AI model diagnoses. The time starts when the metrics already show the fault. Every answer is in [`evals/results.json`](evals/results.json).

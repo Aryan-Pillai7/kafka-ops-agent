@@ -1,0 +1,293 @@
+{
+  "model": "offline",
+  "date": "2026-12-31",
+  "correct": 20,
+  "right_page": 20,
+  "faults": 20,
+  "average_seconds": 0.05,
+  "rows": [
+    {
+      "fault": "consumer_down",
+      "target": "orders-service",
+      "found": "consumer_down",
+      "found_target": "orders-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 0.08,
+      "evidence": [
+        "Lag of orders-service: 2650 messages",
+        "Members: 0, with work: 0, partitions: 3",
+        "Produced: 60/s, consumed: 0/s"
+      ]
+    },
+    {
+      "fault": "slow_consumer",
+      "target": "invoices-service",
+      "found": "slow_consumer",
+      "found_target": "invoices-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 0.05,
+      "evidence": [
+        "Lag of invoices-service: 1262 messages",
+        "Members: 3, with work: 3, partitions: 3",
+        "Produced: 60/s, consumed: 30/s"
+      ]
+    },
+    {
+      "fault": "too_few_partitions",
+      "target": "payments-service",
+      "found": "too_few_partitions",
+      "found_target": "payments-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 0.05,
+      "evidence": [
+        "Lag of payments-service: 457 messages",
+        "Members: 3, with work: 1, partitions: 1",
+        "Produced: 60/s, consumed: 50/s"
+      ]
+    },
+    {
+      "fault": "hot_partition",
+      "target": "clicks-service",
+      "found": "hot_partition",
+      "found_target": "clicks-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 0.05,
+      "evidence": [
+        "Lag of clicks-service: 1283 messages",
+        "Members: 3, with work: 3, partitions: 3",
+        "Produced: 60/s, consumed: 29/s",
+        "Partition 0 of clicks: lag 1283, produced 56.5/s"
+      ]
+    },
+    {
+      "fault": "stuck_partition",
+      "target": "emails-service",
+      "found": "stuck_partition",
+      "found_target": "emails-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 0.04,
+      "evidence": [
+        "Lag of emails-service: 1216 messages",
+        "Members: 3, with work: 3, partitions: 3",
+        "Produced: 90/s, consumed: 58/s",
+        "Partition 0 of emails: lag 1160, consumed 0/s"
+      ]
+    },
+    {
+      "fault": "broker_down",
+      "target": "broker 2",
+      "found": "broker_down",
+      "found_target": "broker 2",
+      "correct": true,
+      "right_page": true,
+      "seconds": 0.05,
+      "evidence": [
+        "Brokers up: [1, 3]",
+        "Under-replicated partitions: 9"
+      ]
+    },
+    {
+      "fault": "replication_throttled",
+      "target": "ledger",
+      "found": "replication_throttled",
+      "found_target": "ledger",
+      "correct": true,
+      "right_page": true,
+      "seconds": 0.15,
+      "evidence": [
+        "ledger: 3 under-replicated partitions, all brokers up",
+        "Broker 1: {'leader.replication.throttled.rate': '1024', 'follower.replication.throttled.rate': '1024'}",
+        "Broker 2: {'leader.replication.throttled.rate': '1024', 'follower.replication.throttled.rate': '1024'}",
+        "Broker 3: {'leader.replication.throttled.rate': '1024', 'follower.replication.throttled.rate': '1024'}"
+      ]
+    },
+    {
+      "fault": "no_retention_limit",
+      "target": "audit",
+      "found": "no_retention_limit",
+      "found_target": "audit",
+      "correct": true,
+      "right_page": true,
+      "seconds": 0.08,
+      "evidence": [
+        "Disk of broker 1: 85.9% used",
+        "audit: retention.ms=-1, retention.bytes=-1",
+        "audit: 219 messages kept"
+      ]
+    },
+    {
+      "fault": "consumer_down",
+      "target": "shipments-service",
+      "found": "consumer_down",
+      "found_target": "shipments-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 0.05,
+      "evidence": [
+        "Lag of shipments-service: 4011 messages",
+        "Members: 0, with work: 0, partitions: 6",
+        "Produced: 90/s, consumed: 0/s"
+      ]
+    },
+    {
+      "fault": "slow_consumer",
+      "target": "reports-service",
+      "found": "slow_consumer",
+      "found_target": "reports-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 0.04,
+      "evidence": [
+        "Lag of reports-service: 2014 messages",
+        "Members: 2, with work: 2, partitions: 4",
+        "Produced: 80/s, consumed: 33/s"
+      ]
+    },
+    {
+      "fault": "too_few_partitions",
+      "target": "refunds-service",
+      "found": "too_few_partitions",
+      "found_target": "refunds-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 0.04,
+      "evidence": [
+        "Lag of refunds-service: 1831 messages",
+        "Members: 4, with work: 2, partitions: 2",
+        "Produced: 90/s, consumed: 50/s"
+      ]
+    },
+    {
+      "fault": "hot_partition",
+      "target": "searches-service",
+      "found": "hot_partition",
+      "found_target": "searches-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 0.04,
+      "evidence": [
+        "Lag of searches-service: 1720 messages",
+        "Members: 3, with work: 3, partitions: 6",
+        "Produced: 80/s, consumed: 39/s",
+        "Partition 3 of searches: lag 1693, produced 73.4/s"
+      ]
+    },
+    {
+      "fault": "stuck_partition",
+      "target": "webhooks-service",
+      "found": "stuck_partition",
+      "found_target": "webhooks-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 0.05,
+      "evidence": [
+        "Lag of webhooks-service: 1179 messages",
+        "Members: 2, with work: 2, partitions: 2",
+        "Produced: 60/s, consumed: 29/s",
+        "Partition 0 of webhooks: lag 1152, consumed 0/s"
+      ]
+    },
+    {
+      "fault": "broker_down",
+      "target": "broker 1",
+      "found": "broker_down",
+      "found_target": "broker 1",
+      "correct": true,
+      "right_page": true,
+      "seconds": 0.03,
+      "evidence": [
+        "Brokers up: [2, 3]",
+        "Under-replicated partitions: 9"
+      ]
+    },
+    {
+      "fault": "replication_throttled",
+      "target": "balances",
+      "found": "replication_throttled",
+      "found_target": "balances",
+      "correct": true,
+      "right_page": true,
+      "seconds": 0.05,
+      "evidence": [
+        "balances: 3 under-replicated partitions, all brokers up",
+        "Broker 1: {'leader.replication.throttled.rate': '1024', 'follower.replication.throttled.rate': '1024'}",
+        "Broker 2: {'leader.replication.throttled.rate': '1024', 'follower.replication.throttled.rate': '1024'}",
+        "Broker 3: {'leader.replication.throttled.rate': '1024', 'follower.replication.throttled.rate': '1024'}"
+      ]
+    },
+    {
+      "fault": "no_retention_limit",
+      "target": "traces",
+      "found": "no_retention_limit",
+      "found_target": "traces",
+      "correct": true,
+      "right_page": true,
+      "seconds": 0.06,
+      "evidence": [
+        "Disk of broker 3: 86.0% used",
+        "traces: retention.ms=-1, retention.bytes=-1",
+        "traces: 219 messages kept"
+      ]
+    },
+    {
+      "fault": "consumer_down",
+      "target": "returns-service",
+      "found": "consumer_down",
+      "found_target": "returns-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 0.04,
+      "evidence": [
+        "Lag of returns-service: 2180 messages",
+        "Members: 0, with work: 0, partitions: 1",
+        "Produced: 50/s, consumed: 0/s"
+      ]
+    },
+    {
+      "fault": "slow_consumer",
+      "target": "prices-service",
+      "found": "slow_consumer",
+      "found_target": "prices-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 0.05,
+      "evidence": [
+        "Lag of prices-service: 2460 messages",
+        "Members: 6, with work: 6, partitions: 6",
+        "Produced: 120/s, consumed: 60/s"
+      ]
+    },
+    {
+      "fault": "too_few_partitions",
+      "target": "alerts-service",
+      "found": "too_few_partitions",
+      "found_target": "alerts-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 0.04,
+      "evidence": [
+        "Lag of alerts-service: 1284 messages",
+        "Members: 2, with work: 1, partitions: 1",
+        "Produced: 50/s, consumed: 20/s"
+      ]
+    },
+    {
+      "fault": "broker_down",
+      "target": "broker 3",
+      "found": "broker_down",
+      "found_target": "broker 3",
+      "correct": true,
+      "right_page": true,
+      "seconds": 0.03,
+      "evidence": [
+        "Brokers up: [1, 2]",
+        "Under-replicated partitions: 9"
+      ]
+    }
+  ]
+}
