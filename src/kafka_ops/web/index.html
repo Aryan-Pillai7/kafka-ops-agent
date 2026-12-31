@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kafka Ops Agent</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Kafka Ops Agent</h1>
+  <ul id="cluster" aria-label="Cluster status"></ul>
+</header>
+<aside>
+  <button id="new" type="button">New question</button>
+  <h2>History</h2>
+  <ol id="history"></ol>
+</aside>
+<main>
+  <div id="chat" aria-live="polite"></div>
+  <form id="ask">
+    <label for="question" class="hidden">Question</label>
+    <input id="question" maxlength="1000" autocomplete="off" required placeholder="What is wrong with the cluster?">
+    <button>Ask</button>
+  </form>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
