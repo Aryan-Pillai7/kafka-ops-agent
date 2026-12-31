@@ -9,7 +9,7 @@ from psycopg_pool import ConnectionPool
 
 from kafka_ops import config, models
 from kafka_ops.actions import Actions
-from kafka_ops.agent import Agent, seen, trail
+from kafka_ops.agent import Agent, out_of_quota, seen, trail
 from kafka_ops.cluster import Cluster
 from kafka_ops.history import History
 from kafka_ops.runbooks import Runbooks
@@ -42,7 +42,10 @@ class Service:
             state = self.agent.ask(incident, question)
         except Exception as error:
             log.exception("Incident %s failed", incident)
-            self.history.finish(incident, "failed", f"The agent stopped ({type(error).__name__}). See the log")
+            text = f"The agent stopped ({type(error).__name__}). See the log"
+            if out_of_quota(error):
+                text = f"The daily quota of {self.model} is used up"
+            self.history.finish(incident, "failed", text)
             return self.history.get(incident)
         diagnosis, messages = state.get("diagnosis"), state["messages"]
         found = seen(messages)

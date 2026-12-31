@@ -21,8 +21,15 @@ from kafka_ops.diagnosis import CAUSES, Diagnosis, problems
 MOST_TURNS = 14
 
 
+def out_of_quota(error):
+    """The limit for the whole day is used up, so asking again today is no use."""
+    return "RESOURCE_EXHAUSTED" in str(error) and "per day" in str(error)
+
+
 def _busy(error):
     """The model is overloaded or the limit for this minute is used up, so it is worth asking again."""
+    if out_of_quota(error):
+        return False
     return getattr(error, "code", None) in (500, 502, 503, 504) or "RESOURCE_EXHAUSTED" in str(error)
 
 
