@@ -84,18 +84,24 @@ The API has no login. It only listens on your own computer, so do not expose it 
 
 | Model | Root cause | Right runbook page | Average time to a diagnosis |
 |---|---|---|---|
-| Offline rules | 20 of 20 | 20 of 20 | 0.05 s |
-| Gemini | not measured yet | | |
+| `gemini-3.5-flash-lite` | 18 of 20 | 18 of 20 | 9.9 s |
+| Offline rules | 20 of 20 | 20 of 20 | 0.1 s |
 
-**Read the first row with care.** The offline model is a fixed set of rules, written for these same faults. Its score shows that the cluster, metrics, tools, search and checks work together. It says nothing about how well an AI model diagnoses. The time starts when the metrics already show the fault. Every answer is in [`evals/results.json`](evals/results.json).
+- **Gemini** is one complete run on the free tier, on 31 December 2026. Both mistakes were consumer lag: it called a hot partition and a stuck partition a slow consumer. Answers vary a little between runs. An earlier run stopped after 19 faults, because a broker did not start again, with 17 right.
+- **The offline rules** were written for these same faults. Their score shows that the cluster, metrics, tools, search and checks work together. It says nothing about how well an AI model diagnoses.
+- The time starts when the metrics already show the fault. For lag, the group or its topic counts as the right target.
 
-To measure Gemini, with a key of your own:
+Every answer is in [`evals/`](evals).
+
+To use Gemini, set a key from Google AI Studio. The agent then picks it by itself:
 
 ```bash
 pip install -e ".[gemini]"
 export GEMINI_API_KEY=...            # Windows cmd: set GEMINI_API_KEY=...
-kafka-ops --model gemini eval
+kafka-ops serve                      # or: kafka-ops eval
 ```
+
+A complete evaluation makes about 100 requests. On the free tier that is too many for `gemini-3.8-flash`, which allows 20 a day. GitHub Actions can also run it: add the key as the secret `GEMINI_API_KEY`, then start the CI workflow by hand.
 
 ## Tests
 
