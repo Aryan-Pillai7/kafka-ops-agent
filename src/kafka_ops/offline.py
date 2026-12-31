@@ -195,9 +195,10 @@ def _lag(group, details):
         return "hot_partition", group, text, evidence, None
     if details["members"] > len(rows):
         idle = details["members"] - details["members_with_work"]
+        partitions = "1 partition" if len(rows) == 1 else f"{len(rows)} partitions"
         text = (
-            f"{group} has {details['members']} consumers, but partitions in {worst['topic']}: {len(rows)}. "
-            f"{idle} of the consumers have nothing to do."
+            f"{worst['topic']} has {partitions} for the {details['members']} consumers of {group}, "
+            f"so {idle} of them have nothing to do."
         )
         fix = {"action": "add_partitions", "target": worst["topic"], "value": details["members"]}
         return "too_few_partitions", group, text, evidence, fix
