@@ -117,7 +117,7 @@ class Lab:
         steps.get(fault.cause, self._lag)(fault)
 
     def reset(self):
-        """Undo every fault and delete the example topics."""
+        """Undo every fault and delete the example topics. Kafka then drops their committed offsets too."""
         for name in self.workers.all():
             self.workers.forget(name)
         self._compose("start", *(f"kafka-{number}" for number in config.BROKERS))
@@ -127,20 +127,7 @@ class Lab:
         if topics:
             for future in self.cluster.admin.delete_topics(topics, operation_timeout=20).values():
                 future.result()
-        groups = [f"{topic}-service" for topic in topics]
-        until("empty consumer groups", lambda: self._forget_groups(groups), 40)
         self.ready()
-
-    def _forget_groups(self, groups):
-        known = {group.group_id for group in self.cluster.admin.list_consumer_groups().result().valid}
-        left = [group for group in groups if group in known]
-        if left:
-            for future in self.cluster.admin.delete_consumer_groups(left).values():
-                try:
-                    future.result()
-                except Exception:
-                    return False  # A stopped member counts until its session ends
-        return True
 
     # The faults
 
