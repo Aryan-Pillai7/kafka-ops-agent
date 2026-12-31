@@ -72,7 +72,7 @@ services:
 
   # CPU, memory and disk of the Linux host. It also mounts the broker volumes, read only, to measure them.
   node-exporter:
-    image: prom/node-exporter:v1.12.1
+    image: prom/node-exporter:v1.12.1-distroless
     volumes:
       - kafka-1:/brokers/1:ro
       - kafka-2:/brokers/2:ro
@@ -80,7 +80,7 @@ services:
     depends_on: [kafka-1, kafka-2, kafka-3]
 
   prometheus:
-    image: prom/prometheus:v3.13.6
+    image: prom/prometheus:v3.13.6-distroless
     command:
       - --config.file=/etc/prometheus/prometheus.yml
       - --storage.tsdb.path=/prometheus
