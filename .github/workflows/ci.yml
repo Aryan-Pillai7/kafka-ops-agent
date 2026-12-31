@@ -48,6 +48,7 @@ jobs:
       - run: kafka-ops index
       - run: python -m pytest
       - run: kafka-ops --model offline eval --at-least 18
+      - run: cat evals/results.json
       - run: docker stats --no-stream && docker images
         if: always()
       - run: docker compose ps -a && docker compose logs --tail 40 kafka-1 kafka-2 kafka-3 kafka-exporter db

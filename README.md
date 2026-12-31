@@ -9,6 +9,8 @@
   <img alt="The chat page shows that a topic has too few partitions, with the evidence, four runbook steps and a proposed fix that waits for Approve or Reject" src="docs/images/chat-light.png" width="760">
 </picture>
 
+<sub>The chat page with example data.</sub>
+
 ## What it does
 
 - Diagnoses consumer lag, under-replicated partitions and broker disk pressure on a real 3-broker cluster in Docker
