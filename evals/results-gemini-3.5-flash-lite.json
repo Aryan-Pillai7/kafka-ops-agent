@@ -1,0 +1,278 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-31",
+  "correct": 18,
+  "right_page": 18,
+  "no_answer": 0,
+  "faults": 20,
+  "average_seconds": 9.94,
+  "rows": [
+    {
+      "fault": "consumer_down",
+      "target": "orders-service",
+      "found": "consumer_down",
+      "found_target": "orders-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 11.82,
+      "evidence": [
+        "Consumer group orders-service has 0 members and state EMPTY",
+        "consumed_per_second is 0 for all partitions while messages accumulate lag"
+      ]
+    },
+    {
+      "fault": "slow_consumer",
+      "target": "invoices-service",
+      "found": "slow_consumer",
+      "found_target": "invoices-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 9.58,
+      "evidence": [
+        "produced_per_second is ~20 on each partition while consumed_per_second is capped at 10 on each partition, resulting in growing consumer lag"
+      ]
+    },
+    {
+      "fault": "too_few_partitions",
+      "target": "payments-service",
+      "found": "too_few_partitions",
+      "found_target": "payments",
+      "correct": true,
+      "right_page": true,
+      "seconds": 8.76,
+      "evidence": [
+        "Consumer group payments-service has 3 members",
+        "Topic payments has only 1 partition"
+      ]
+    },
+    {
+      "fault": "hot_partition",
+      "target": "clicks-service",
+      "found": "slow_consumer",
+      "found_target": "clicks-service",
+      "correct": false,
+      "right_page": false,
+      "seconds": 9.39,
+      "evidence": [
+        "produced_per_second: 56.5 on partition 0 vs consumed_per_second: 25",
+        "lag is 1321 and growing on partition 0"
+      ]
+    },
+    {
+      "fault": "stuck_partition",
+      "target": "emails-service",
+      "found": "stuck_partition",
+      "found_target": "emails",
+      "correct": true,
+      "right_page": true,
+      "seconds": 10.76,
+      "evidence": [
+        "Consumer group 'emails-service' partition 0 consumed_per_second is 0 while produced_per_second is 29",
+        "Lag on partition 0 is growing (1199 messages and rising) while members are alive"
+      ]
+    },
+    {
+      "fault": "broker_down",
+      "target": "broker 2",
+      "found": "broker_down",
+      "found_target": "broker 2",
+      "correct": true,
+      "right_page": true,
+      "seconds": 12.53,
+      "evidence": [
+        "Broker 2 is down (expected [1,2,3], up [1,3])",
+        "Under-replicated partitions: sessions:6, __consumer_offsets:3"
+      ]
+    },
+    {
+      "fault": "replication_throttled",
+      "target": "ledger",
+      "found": "replication_throttled",
+      "found_target": "ledger",
+      "correct": true,
+      "right_page": true,
+      "seconds": 14.19,
+      "evidence": [
+        "under_replicated_partitions: ledger has 3 under-replicated partitions",
+        "replication_throttle: rate 1024 left on brokers 1, 2, and 3"
+      ]
+    },
+    {
+      "fault": "no_retention_limit",
+      "target": "audit",
+      "found": "no_retention_limit",
+      "found_target": "audit",
+      "correct": true,
+      "right_page": true,
+      "seconds": 16.26,
+      "evidence": [
+        "broker 1 disk used percent is 85.9",
+        "topic audit retention.bytes is -1",
+        "topic audit retention.ms is -1"
+      ]
+    },
+    {
+      "fault": "consumer_down",
+      "target": "shipments-service",
+      "found": "consumer_down",
+      "found_target": "shipments-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 15.25,
+      "evidence": [
+        "Consumer group shipments-service has 0 active members and state is EMPTY",
+        "Producing continues at ~90 messages/sec and lag is 4005 messages"
+      ]
+    },
+    {
+      "fault": "slow_consumer",
+      "target": "reports-service",
+      "found": "slow_consumer",
+      "found_target": "reports-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 10.91,
+      "evidence": [
+        "produced_per_second: 18.6 > consumed_per_second: 7.7 on partition 0",
+        "produced_per_second: 21.4 > consumed_per_second: 9 on partition 1",
+        "produced_per_second: 19.4 > consumed_per_second: 8.9 on partition 2",
+        "produced_per_second: 20.7 > consumed_per_second: 7.7 on partition 3",
+        "total lag: 2161 messages across partitions"
+      ]
+    },
+    {
+      "fault": "too_few_partitions",
+      "target": "refunds-service",
+      "found": "too_few_partitions",
+      "found_target": "refunds-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 15.38,
+      "evidence": [
+        "Consumer group refunds-service has 4 members",
+        "Topic refunds has only 2 partitions"
+      ]
+    },
+    {
+      "fault": "hot_partition",
+      "target": "searches-service",
+      "found": "hot_partition",
+      "found_target": "searches",
+      "correct": true,
+      "right_page": true,
+      "seconds": 3.59,
+      "evidence": [
+        "Partition 3 produce rate is 73.7 msg/s while other partitions are around 1.2-1.4 msg/s",
+        "Partition 3 lag is 1784 while other partitions have lag between 0 and 32"
+      ]
+    },
+    {
+      "fault": "stuck_partition",
+      "target": "webhooks-service",
+      "found": "slow_consumer",
+      "found_target": "webhooks-service",
+      "correct": false,
+      "right_page": false,
+      "seconds": 10.56,
+      "evidence": [
+        "partition 0 produced 30.5 msg/s, consumed 0 msg/s, lag 1333"
+      ]
+    },
+    {
+      "fault": "broker_down",
+      "target": "broker 1",
+      "found": "broker_down",
+      "found_target": "broker 1",
+      "correct": true,
+      "right_page": true,
+      "seconds": 10.01,
+      "evidence": [
+        "brokers_up: [2, 3]",
+        "broker 1 up: false"
+      ]
+    },
+    {
+      "fault": "replication_throttled",
+      "target": "balances",
+      "found": "replication_throttled",
+      "found_target": "balances",
+      "correct": true,
+      "right_page": true,
+      "seconds": 12.49,
+      "evidence": [
+        "leader.replication.throttled.rate: 1024 on broker 1, 2, 3",
+        "follower.replication.throttled.rate: 1024 on broker 1, 2, 3",
+        "leader.replication.throttled.replicas: * on topic balances"
+      ]
+    },
+    {
+      "fault": "no_retention_limit",
+      "target": "traces",
+      "found": "no_retention_limit",
+      "found_target": "traces",
+      "correct": true,
+      "right_page": true,
+      "seconds": 13.54,
+      "evidence": [
+        "Broker 3 disk use is at 86%",
+        "Topic traces has retention.bytes set to -1",
+        "Topic traces has retention.ms set to -1"
+      ]
+    },
+    {
+      "fault": "consumer_down",
+      "target": "returns-service",
+      "found": "consumer_down",
+      "found_target": "returns-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 4.3,
+      "evidence": [
+        "Consumer group returns-service has 0 active members (members: 0)",
+        "Consumer state is EMPTY with a growing lag of 2237 messages",
+        "Topic returns has a produce rate of ~50 msgs/sec while consume rate is 0"
+      ]
+    },
+    {
+      "fault": "slow_consumer",
+      "target": "prices-service",
+      "found": "slow_consumer",
+      "found_target": "prices-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 3.25,
+      "evidence": [
+        "Produced per second across partitions is ~120 msgs/s while consumed per second is 60 msgs/s",
+        "Consumer group prices-service lag is growing (2510 messages)"
+      ]
+    },
+    {
+      "fault": "too_few_partitions",
+      "target": "alerts-service",
+      "found": "too_few_partitions",
+      "found_target": "alerts-service",
+      "correct": true,
+      "right_page": true,
+      "seconds": 4.45,
+      "evidence": [
+        "Consumer group alerts-service has 2 members, but topic alerts only has 1 partition",
+        "Lag is 1287 messages and produced_per_second (50.1) exceeds consumed_per_second (20)",
+        "Member count (2) exceeds partition count (1), leaving one member idle"
+      ]
+    },
+    {
+      "fault": "broker_down",
+      "target": "broker 3",
+      "found": "broker_down",
+      "found_target": "broker 3",
+      "correct": true,
+      "right_page": true,
+      "seconds": 1.72,
+      "evidence": [
+        "brokers_expected: [1, 2, 3]",
+        "brokers_up: [1, 2]",
+        "under_replicated_partitions: {__consumer_offsets: 3, profiles: 6}"
+      ]
+    }
+  ]
+}
