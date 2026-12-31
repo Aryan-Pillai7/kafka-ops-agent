@@ -54,7 +54,8 @@ def evaluate(service, lab, count, show=print):
     name = "results.json" if service.model == "offline" else f"results-{service.model}.json"
     (FOLDER / name).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     show(
-        f"Root cause: {result['correct']} of {len(rows)}, no answer: {result['no_answer']}. Right runbook page: {result['right_page']} of {len(rows)}. "
+        f"Root cause: {result['correct']} of {len(rows)}, no answer: {result['no_answer']}. "
+        f"Right runbook page: {result['right_page']} of {len(rows)}. "
         f"Average time to a diagnosis: {result['average_seconds']} s ({service.model})"
     )
     return result
