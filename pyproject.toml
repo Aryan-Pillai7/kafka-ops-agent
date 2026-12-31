@@ -36,7 +36,7 @@ dev = ["pytest>=8", "ruff>=0.12"]
 packages = ["src/kafka_ops"]
 
 [tool.ruff]
-line-length = 110
+line-length = 118
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "RUF"]
