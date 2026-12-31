@@ -41,6 +41,11 @@ class Fault:
             return f"broker {self.options['broker']}"
         return self.topic if self.cause in ("replication_throttled", "no_retention_limit") else self.group
 
+    def matches(self, cause, target):
+        """The cause has to be right, and so has the target. With lag, the group and its topic both name it."""
+        accepted = {self.target, self.topic} if self.target == self.group else {self.target}
+        return cause == self.cause and target.strip().lower() in accepted
+
 
 def _fault(cause, topic, **options):
     return Fault(cause, topic, options)

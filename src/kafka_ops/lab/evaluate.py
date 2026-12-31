@@ -26,7 +26,7 @@ def evaluate(service, lab, count, show=print):
             row |= {
                 "found": incident["cause"],
                 "found_target": incident["target"],
-                "correct": incident["cause"] == fault.cause and incident["target"] == fault.target,
+                "correct": fault.matches(incident["cause"], incident["target"]),
                 "right_page": PAGES[fault.cause] in pages,
                 "seconds": incident["seconds"],
                 "evidence": incident["diagnosis"]["evidence"],
