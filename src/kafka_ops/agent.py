@@ -11,7 +11,7 @@ from typing import Annotated, TypedDict
 from langchain_core.messages import AIMessage, AnyMessage, HumanMessage, SystemMessage, ToolMessage
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
-from langgraph.types import Command, interrupt
+from langgraph.types import Command, RetryPolicy, interrupt
 from pydantic import ValidationError
 
 from kafka_ops import tools as toolbox
@@ -19,6 +19,15 @@ from kafka_ops.cluster import ClusterError
 from kafka_ops.diagnosis import CAUSES, Diagnosis, problems
 
 MOST_TURNS = 14
+
+
+def _busy(error):
+    """The model is overloaded or the limit for this minute is used up, so it is worth asking again."""
+    return getattr(error, "code", None) in (500, 502, 503, 504) or "RESOURCE_EXHAUSTED" in str(error)
+
+
+# Waits up to three minutes in all. Only the last model call is repeated, not the whole diagnosis.
+PATIENCE = RetryPolicy(initial_interval=5, backoff_factor=2, max_interval=60, max_attempts=7, retry_on=_busy)
 
 SYSTEM = f"""You find the root cause of problems in a Kafka cluster with 3 brokers.
 
@@ -59,7 +68,7 @@ class Agent:
         self.model = model.bind_tools([*self.tools.values(), {"type": "function", "function": submit}])
 
         graph = StateGraph(State)
-        graph.add_node("think", self._think)
+        graph.add_node("think", self._think, retry_policy=PATIENCE)
         graph.add_node("read", self._read)
         graph.add_node("check", self._check)
         graph.add_node("approve", self._approve)

@@ -15,6 +15,6 @@ def choose(name="auto"):
     except ImportError:
         raise SystemExit('Install Gemini support first: pip install -e ".[gemini]"') from None
     model = ChatGoogleGenerativeAI(
-        model=config.GEMINI_MODEL, google_api_key=config.GEMINI_KEY, temperature=0, timeout=60, max_retries=3
+        model=config.GEMINI_MODEL, google_api_key=config.GEMINI_KEY, temperature=0, timeout=60, max_retries=1
     )
     return config.GEMINI_MODEL, model
