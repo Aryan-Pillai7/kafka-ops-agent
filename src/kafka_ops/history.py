@@ -21,9 +21,9 @@ CREATE TABLE IF NOT EXISTS incidents (
     decided_by  text,
     decided_at  timestamptz,
     created_at  timestamptz NOT NULL DEFAULT now()
-);
-CREATE INDEX IF NOT EXISTS incidents_newest ON incidents (created_at DESC);
+)
 """
+INDEX = "CREATE INDEX IF NOT EXISTS incidents_newest ON incidents (created_at DESC)"
 
 
 class History:
@@ -31,6 +31,7 @@ class History:
         self.pool = pool
         with pool.connection() as db:
             db.execute(TABLE)
+            db.execute(INDEX)
             # Nothing can still be running when the program starts
             db.execute("UPDATE incidents SET status = 'failed', outcome = 'Interrupted' WHERE status = 'running'")
             db.execute(
