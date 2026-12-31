@@ -1,5 +1,5 @@
 @echo off
-rem Runs the tests, then injects 20 faults and counts the right answers. About 40 minutes. Run start.bat once first.
+rem Runs the tests, then injects 20 faults and counts the right answers. About 20 minutes. Run start.bat once first.
 rem The numbers are saved in evals\results.json.
 setlocal
 cd /d "%~dp0"
