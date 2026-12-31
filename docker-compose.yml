@@ -4,7 +4,8 @@ name: kafka-ops
 x-broker: &broker
   image: apache/kafka-native:4.2.2
   mem_limit: 640m
-  restart: "no"
+  # The native image sometimes crashes while it starts. A broker that was stopped on purpose stays down.
+  restart: on-failure:5
 
 x-broker-env: &broker-env
   CLUSTER_ID: 5L6g3nShT-eMCtK--X86sw
