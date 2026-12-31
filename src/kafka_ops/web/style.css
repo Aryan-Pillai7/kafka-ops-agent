@@ -50,8 +50,8 @@ main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .answer h3 { margin: 18px 0 6px; font-size: 14px; }
 .answer ul { padding-left: 18px; }
 .steps { padding: 0 !important; list-style: none; }
-.steps li { display: grid; grid-template-columns: 78px 1fr; gap: 4px; padding: 6px 0; border-top: 1px solid var(--line); }
-.steps button { padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; text-align: left; text-decoration: underline; }
+.steps > li { display: grid; grid-template-columns: 78px 1fr; gap: 4px; padding: 6px 0; border-top: 1px solid var(--line); }
+.steps > li > button { padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; text-align: left; text-decoration: underline; }
 .page { grid-column: 1 / -1; padding: 12px 14px; border-radius: 8px; background: var(--page); }
 .page ol { padding-left: 20px; margin-top: 6px; }
 .page .cited { font-weight: 600; }
