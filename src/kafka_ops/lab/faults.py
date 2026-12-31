@@ -120,8 +120,7 @@ class Lab:
         """Undo every fault and delete the example topics. Kafka then drops their committed offsets too."""
         for name in self.workers.all():
             self.workers.forget(name)
-        self._compose("start", *(f"kafka-{number}" for number in config.BROKERS))
-        until("all brokers", lambda: sorted(self.cluster.metadata().brokers) == config.BROKERS)
+        self._start_brokers()
         self._throttles(None)
         topics = [fault.topic for fault in FAULTS if fault.topic in self.cluster.metadata().topics]
         if topics:
@@ -179,7 +178,7 @@ class Lab:
         self._compose("stop", f"kafka-{broker}")
         until("the broker to leave", lambda: broker not in self.cluster.metadata().brokers)
         self._send(fault.topic, 30 * 1024 * 1024)
-        self._compose("start", f"kafka-{broker}")
+        self._start_brokers()
 
         def shows():
             now = self.cluster.overview()
@@ -203,6 +202,19 @@ class Lab:
         raise TimeoutError(f"The disk of broker {broker} did not fill")
 
     # Helpers
+
+    def _start_brokers(self):
+        """Once in a while a broker of the native image hangs while it starts, and has to be started again."""
+        self._compose("start", *(f"kafka-{number}" for number in config.BROKERS))
+        for _ in range(3):
+            try:
+                until("all brokers", lambda: sorted(self.cluster.metadata().brokers) == config.BROKERS, 60)
+                return
+            except TimeoutError:
+                missing = set(config.BROKERS) - set(self.cluster.metadata().brokers)
+                print(f"Starting brokers again that did not come back: {sorted(missing)}", flush=True)
+                self._compose("restart", *(f"kafka-{number}" for number in missing))
+        until("all brokers", lambda: sorted(self.cluster.metadata().brokers) == config.BROKERS)
 
     def _create(self, topic, partitions, assignment=None, settings=None):
         new = (
