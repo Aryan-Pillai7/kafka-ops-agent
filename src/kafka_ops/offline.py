@@ -196,7 +196,7 @@ def _lag(group, details):
     if details["members"] > len(rows):
         idle = details["members"] - details["members_with_work"]
         text = (
-            f"{group} has {details['members']} consumers, but {worst['topic']} has only {len(rows)} partition{'s' * (len(rows) > 1)}. "
+            f"{group} has {details['members']} consumers, but partitions in {worst['topic']}: {len(rows)}. "
             f"{idle} of the consumers have nothing to do."
         )
         fix = {"action": "add_partitions", "target": worst["topic"], "value": details["members"]}
