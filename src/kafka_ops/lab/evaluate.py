@@ -11,7 +11,7 @@ QUESTION = "Something is wrong with Kafka. What is the root cause?"
 FILE = config.ROOT / "evals" / "results.json"
 
 
-def evaluate(service, lab, count=len(FAULTS), show=print):
+def evaluate(service, lab, count, show=print):
     rows = []
     lab.reset()
     for number, fault in enumerate(FAULTS[:count], 1):
@@ -34,7 +34,8 @@ def evaluate(service, lab, count=len(FAULTS), show=print):
         rows.append(row)
         mark = "ok   " if row["correct"] else "WRONG"
         answer = row.get("error") or f"{row['found']} on {row['found_target']}, {row['seconds']} s"
-        show(f"{number:2} {mark} {fault.cause} on {fault.target} -> {answer} ({time.monotonic() - started:.0f} s in all)")
+        took = time.monotonic() - started
+        show(f"{number:2} {mark} {fault.cause} on {fault.target} -> {answer} ({took:.0f} s with the fault)")
         lab.reset()
     times = [row["seconds"] for row in rows if row.get("seconds") is not None]
     result = {

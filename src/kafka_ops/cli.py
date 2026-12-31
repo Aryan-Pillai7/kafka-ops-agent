@@ -53,7 +53,9 @@ def _ask(options):
     service.close()
     if not incident["diagnosis"]:
         sys.exit(incident["outcome"])
-    print(f"{incident['cause']} on {incident['target']} ({incident['seconds']} s)\n\n{incident['diagnosis']['summary']}")
+    print(
+        f"{incident['cause']} on {incident['target']} ({incident['seconds']} s)\n\n{incident['diagnosis']['summary']}"
+    )
     for line in incident["diagnosis"]["evidence"]:
         print(f"  - {line}")
     for step in incident["citations"]:

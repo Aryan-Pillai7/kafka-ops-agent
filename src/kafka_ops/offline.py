@@ -195,7 +195,10 @@ def _lag(group, details):
         return "hot_partition", group, text, evidence, None
     if details["members"] > len(rows):
         idle = details["members"] - details["members_with_work"]
-        text = f"{group} has {details['members']} consumers but {worst['topic']} has {len(rows)} partitions, so {idle} are idle."
+        text = (
+            f"{group} has {details['members']} consumers, but {worst['topic']} has {len(rows)} partitions. "
+            f"{idle} of the consumers have nothing to do."
+        )
         fix = {"action": "add_partitions", "target": worst["topic"], "value": details["members"]}
         return "too_few_partitions", group, text, evidence, fix
     text = f"All consumers of {group} are working, but messages arrive faster than they are handled."

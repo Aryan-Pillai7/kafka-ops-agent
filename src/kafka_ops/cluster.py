@@ -92,9 +92,7 @@ class Cluster:
             "cpu_used_percent": one('100 * (1 - avg(rate(node_cpu_seconds_total{mode="idle"}[1m])))'),
             "cpu_waiting_for_disk_percent": one('100 * avg(rate(node_cpu_seconds_total{mode="iowait"}[1m]))'),
             "load_per_cpu": one('sum(node_load1) / count(node_cpu_seconds_total{mode="idle"})'),
-            "memory_available_percent": one(
-                "100 * node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes"
-            ),
+            "memory_available_percent": one("100 * node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes"),
             "disk_used_percent": self.disk(),
         }
 
